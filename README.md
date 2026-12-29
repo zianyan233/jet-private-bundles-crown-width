@@ -1,5 +1,7 @@
 # Private bundles on incomparable menus: Another proof of transitive rationalizability and the size of a refutation
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25742192)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Alva, author version, p. 3](https://samsonalva.com/WARP.pdf#page=3). Alternative proof of a known rationalizability result, not a first solution. For arbitrary item sets, contraction and privacy on finite menu antichains characterize transitive greatest-bundle choice. Under contraction and at most one rejection per menu, the worst minimum refutation size equals the longest adjacent-level crown half-length and reaches 2^(n-O(log n)).

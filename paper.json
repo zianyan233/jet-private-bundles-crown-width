@@ -28,5 +28,7 @@
       "url": "https://doi.org/10.3982/TE5878"
     }
   ],
-  "scope": "[Alva, author version, p. 3](https://samsonalva.com/WARP.pdf#page=3). Alternative proof of a known rationalizability result, not a first solution. For arbitrary item sets, contraction and privacy on finite menu antichains characterize transitive greatest-bundle choice. Under contraction and at most one rejection per menu, the worst minimum refutation size equals the longest adjacent-level crown half-length and reaches 2^(n-O(log n))."
+  "scope": "[Alva, author version, p. 3](https://samsonalva.com/WARP.pdf#page=3). Alternative proof of a known rationalizability result, not a first solution. For arbitrary item sets, contraction and privacy on finite menu antichains characterize transitive greatest-bundle choice. Under contraction and at most one rejection per menu, the worst minimum refutation size equals the longest adjacent-level crown half-length and reaches 2^(n-O(log n)).",
+  "doi": "10.5281/zenodo.25742192",
+  "zenodoDoi": "10.5281/zenodo.25742192"
 }
