@@ -1,0 +1,27 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PrivateBundles.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.liftPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.localCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.globalCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.scoreMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.minimalThin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.thinTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.Crown.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.Crown.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.Crown.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateBundles.Crown.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 items: tables, IRI, rational, IRI single-rejection failures: 4096 246 244 2
+base, items, lower rank, crown rows: 3 11 5 11
+base, items, lower rank, crown rows: 4 16 8 22
+base, items, lower rank, crown rows: 5 21 10 42
+base, items, lower rank, crown rows: 6 22 11 96
+base, items, lower rank, crown rows: 7 27 13 159
+base, items, lower rank, crown rows: 8 28 14 358
+base, items, lower rank, crown rows: 9 33 16 602
+base, items, lower rank, crown rows: 10 34 17 1308
+base, items, lower rank, crown rows: 11 35 17 2398
+base, items, lower rank, crown rows: 12 40 20 5492
+base, items, lower rank, crown rows: 13 41 20 10196
+exit=0

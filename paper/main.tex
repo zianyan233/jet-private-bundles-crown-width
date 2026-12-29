@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\pow}{\mathcal P}
+\newcommand{\IRI}{\mathrm{IRI}}
+\title{Private bundles on incomparable menus\\
+\large Another proof of transitive rationalizability and the size of a refutation}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+When does choice of a bundle from each menu maximize a transitive
+relation? We give an alternative proof of the known rationalizability
+criterion in response to Alva's question. Besides irrelevance of rejected items, it suffices that
+in every finite antichain of menus some chosen bundle wins wherever it
+is feasible in that family. We construct a separating binary attribute
+for each menu, allowing arbitrary item sets. We then determine the
+worst-case minimum number of observations needed to refute rationalizability
+among consistent rules rejecting at most one item. It is the largest
+half-length of an induced crown on consecutive Boolean levels. A
+two-register construction gives $2^{n-O(\log n)}$ indispensable
+observations on $n$ items, even under the law of aggregate demand.
+\end{abstract}
+
+\section{The question and a menu test}
+Alva~\cite{alva}, author version p.~3, last paragraph before Related
+Literature, asks for a simple necessary and sufficient combinatorial
+condition for the existence of a transitive rationalization. We use the
+single-valued model on pp.~5 and 7. Let $X$ be any nonempty set.
+A menu $Y\subseteq X$ offers \emph{every} bundle in $\pow(Y)$.
+One bundle $C(Y)\subseteq Y$ is selected; it may be empty. We seek a
+transitive relation $R$ on $\pow(X)$ satisfying, for every $Y,A$,
+\begin{equation}\label{great}
+ A=C(Y)\quad\Longleftrightarrow\quad
+ A\subseteq Y\ \text{ and }\ (\forall B\subseteq Y)\ A\,R\,B .
+\end{equation}
+This means unique \emph{greatest}, not unique undominated. There is
+no quota, substitutability, finiteness, or initial assumption of
+completeness on $R$. This is not the correspondence question.
+
+In a family $\F$ of menus call the choice at $M\in\F$ \emph{private}
+if
+\[
+ N\in\F,\quad C(M)\subseteq N\quad\Longrightarrow\quad C(N)=C(M).
+\]
+Thus repetitions of a winner are allowed. In a finite family, its column
+in the availability table must have exactly as many marks as its column
+in the selection table. A hospital might accept the same team from
+several lists; privacy only excludes a list that offers the entire team
+but hires a different one.
+
+\begin{theorem}\label{main}
+A transitive rationalization exists if and only if both tests pass:
+\begin{enumerate}
+\item[$\IRI$] $C(Y)\subseteq Z\subseteq Y$ implies $C(Z)=C(Y)$.
+\item[(P)] Every finite nonempty family of pairwise inclusion-incomparable
+menus has a private choice.
+\end{enumerate}
+The menus themselves need not be finite. The rationalizer can be
+taken to be inclusion of sets of binary attributes, larger being better.
+\end{theorem}
+
+\paragraph{What is known.}
+This is an alternative proof, not a first solution. In Alva's faithful
+representation (Definition 1), alternatives are bundles and budgets
+are principal ideals. The classical Richter--Hansson criterion (see~\cite{gks}) uses the
+strong axiom of revealed preference
+(SARP), which rules out strict revealed cycles. See also Alva's Proposition~2
+and note~12 on p.~10: the substitution hypothesis in the comparison
+with WARP should not be read as a general need for substitutes in
+SARP rationalization. Yang~\cite{yang} explicitly characterizes
+contract choice by SARP (Theorem~1), and gives a directed-graph
+verification algorithm (Theorem~3). One can also pass from finite
+comparisons to an order by the classical extension route; compare
+the logical compactness proof in Gonczarowski, Kominers and
+Shorrer~\cite{gks}, Section~3. For infinite budgets the comparisons
+can be imposed separately, one rival at a time.
+
+Our route differs in three steps. First, we test only maximal menus
+in each finite sample, using contraction to handle other rows. Second,
+instead of ordering bundles along revealed chains we solve a separate
+binary separation problem at each target menu. Third, rather than
+extending a relation or compactifying finite rankings, we take unions
+of forced attributes. The resulting implications encode the same
+revealed comparisons; we do not claim a different behavioral notion
+or priority for the general closure operation. The restriction to
+incomparable rows will also locate the extremal obstructions.
+
+\section{Separating a menu}
+Suppose~\eqref{great} holds. Contraction follows since the old winner
+is still greatest. For each menu put
+$D(Y)=\{B:C(Y)\,R\,B\}$. Choose $M$ in a finite nonempty family
+with $D(M)$ maximal under inclusion. If $C(M)\subseteq N$ in that
+family, transitivity gives $D(M)\subseteq D(N)$. Equality follows,
+so $C(M)$ is greatest at $N$, proving privacy. This argument never
+compares two arbitrary bundles for completeness.
+
+Conversely assume both tests. A finite nonempty family $\F$ has
+a private winner even if its members are comparable. Indeed apply
+(P) to its maximal menus. If their private winner $W$ fits in $N\in\F$,
+extend $N$ to a maximal menu in $\F$. That menu chooses $W$, so
+$\IRI$ brings $W$ back to $N$.
+
+Regard a set $U\subseteq\pow(X)$ as a binary attribute: its members
+score one. It \emph{honors} a family if for each of its menus $Y$,
+\begin{equation}\label{honor}
+ A\in U,\qquad A\subseteq Y\quad\Longrightarrow\quad C(Y)\in U .
+\end{equation}
+It \emph{separates} a target $M$ if $U\cap\pow(M)=\{C(M)\}$.
+
+\begin{lemma}\label{cut}
+For each $M$ and each finite family $\F$, some attribute honors
+$\F$ and separates $M$.
+\end{lemma}
+\begin{proof}
+Insert $M$ and induct on the size of the resulting family, retaining
+$M$ throughout. Take a private winner $W$. If $W=C(M)$ the singleton
+$\{W\}$ works, in particular in the base case. Otherwise $W$ cannot
+fit in $M$. Delete \emph{all} rows selecting $W$, keeping $M$, and
+obtain an attribute for the smaller family. Add $W$ to it. This
+honors the deleted rows automatically, and no remaining row offers
+$W$. Separation survives because $W\nsubseteq M$.
+\end{proof}
+
+For fixed $M$ let $U_M$ contain $A$ precisely when there exists
+a finite family $\F$ such that every attribute honoring $\F$ and
+containing $C(M)$ contains $A$. The empty family witnesses
+$C(M)\in U_M$. If $A\in U_M$ fits inside $M$, apply
+Lemma~\ref{cut} to its witness family: necessarily $A=C(M)$.
+Moreover, if $A\in U_M$ and $A\subseteq Y$, adjoining row $Y$
+to the witness forces $C(Y)$. This proves~\eqref{honor} simultaneously
+on \emph{all} menus. There is no intersection of independently chosen
+finite rankings.
+
+Put $s(A)=\{M:A\in U_M\}$ and $A\,R\,B$ iff $s(B)\subseteq s(A)$.
+This is transitive. For $A\subseteq Y$ we have
+$s(A)\subseteq s(C(Y))$, strictly if $A\ne C(Y)$ by coordinate $Y$.
+This proves~\eqref{great} and Theorem~\ref{main}. If desired, take
+the partial order given by strict score inclusion or equality of
+bundles, and linearly extend it. Each menu already has its winner,
+so extension cannot create an attainment problem.
+
+\paragraph{Application: contract menus.}
+Suppose $C(Y\cup Z)=C(C(Y)\cup Z)$ for all $Y,Z$, i.e., choice
+is path independent. The known implication to rationalization
+(see~\cite{yang}) can now be derived without assuming finite choice
+or even finite menus. First, for $C(Y)\subseteq Z\subseteq Y$ the
+identity reads $C(Y)=C(Z)$, proving contraction. For a menu $Y$ let
+\[
+ H(Y)=\{Z:C(Y\cup Z)=C(Y)\}.
+\]
+In any finite nonempty family take $M$ with $H(M)$ inclusion-maximal.
+If $C(M)\subseteq N$, then $C(M\cup N)=C(N)$. Two menus with equal
+choices keep equal choices upon union with the same third menu.
+Thus for $Z\in H(M)$,
+\[
+ C(N\cup Z)=C(M\cup N\cup Z)=C(M\cup N)=C(N).
+\]
+So $H(M)\subseteq H(N)$, hence equality. Since $N\in H(N)$, we get
+$C(M)=C(M\cup N)=C(N)$. This proves privacy. The optional linear
+extension therefore represents actual maxima even for an infinite
+set of contracts, not default empty choices at unattained suprema.
+
+\paragraph{Three boundary checks.}
+On two items, full choice on each singleton and empty choice on
+the pair passes (P) but fails contraction. 
+For a fixed package $K$, choose $K$ whenever available and otherwise
+choose nothing. This passes both tests (use $K$ if ever chosen),
+but is not substitutable if $|K|\ge2$. Conversely, testing only
+\emph{finite menus} on infinite $X$ is unsound: choose every finite
+menu in full and nothing from infinite ones. Every finite restriction
+passes but contraction from $X$ to a singleton fails.
+
+\section{Thin obstructions}
+Say $M$ leaks to $N$ if $C(M)\subseteq N$ but $C(N)\ne C(M)$.
+The direction is from the row whose winner loses to the row where
+it loses.
+\begin{lemma}\label{thin}
+A finite nonempty inclusion-minimal family without privacy has a
+single cyclic permutation as its entire leak relation. All its
+winners are distinct.
+\end{lemma}
+\begin{proof}
+Every row leaks somewhere, so there are at least two. Remove any
+row $N$. Some remaining row is now private; in the original family
+its only leak was to $N$. Assign one such predecessor to each $N$.
+Different targets require different predecessors, so finiteness
+exhausts the rows. Thus every row has exactly one outgoing and one
+incoming leak. An orbit by itself has no private winner, so minimality
+gives a single orbit. Equal winners would have identical nonempty
+outgoing neighborhoods, impossible for a permutation.
+\end{proof}
+Consequently (P) need only exclude antichains with permutation leaks.
+In a minimal failure the availability matrix restricted to the
+chosen bundles has precisely two marks in each row and column:
+the diagonal and one off-diagonal mark.
+
+\section{How many rows can a refutation require?}
+Let $|X|=n\ge3$. Restrict attention to $\IRI$ rules with
+$|Y\setminus C(Y)|\le1$ for every $Y$. All such rules satisfy the
+law of aggregate demand: if $Y\subsetneq Z$, then
+$|C(Y)|\le |Y|\le |Z|-1\le |C(Z)|$.
+A refutation is a sample of menu-choice pairs for which no transitive
+relation satisfies~\eqref{great} on the sampled menus. Let $w(n)$ be
+the maximum, over nonrationalizable rules in this class, of the
+minimum sample size. No description length is charged for a row.
+
+An adjacent-level crown of length $m\ge3$ consists of distinct
+$r$-sets $B_i$ and distinct $(r+1)$-sets $E_i$, indices modulo $m$,
+with
+\begin{equation}\label{inc}
+ B_j\subseteq E_i\quad\Longleftrightarrow\quad j=i\text{ or } j=i+1.
+\end{equation}
+There are $2m$ vertices. Write $c(n)$ for the largest such $m$ on
+$n$ items, over all $r$. A triangle of pairs and singletons shows
+$c(n)\ge3$.
+
+\begin{theorem}\label{width}
+$w(n)=c(n)$. The same worst minimum holds if one asks for a sample
+inconsistent with every rationalizable rule in the restricted class.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{main}, a bad rule has an antichain without privacy.
+Minimize within it and use Lemma~\ref{thin}. No row chooses itself,
+since a full choice cannot leak to an incomparable menu. Along a leak
+$M\to N$, $C(M)$ is a proper subset of $N$ (equality would imply
+$N\subseteq M$). Thus $|N|\ge |M|$. Around the cycle sizes are
+constant. Two rows cannot form the cycle: each of the two distinct
+winners would be the intersection of the two equally sized menus.
+Index the rows against leak direction, so that $C(E_{i+1})$ leaks
+to $E_i$. With $B_i=C(E_i)$ this gives exactly~\eqref{inc}.
+These rows already refute rationalization by the necessity argument
+of Theorem~\ref{main}, which used only the sampled rows.
+
+Conversely, take a crown. For any subset $S$ of its indices define
+\[
+ C_S(Y)=\begin{cases} B_i&Y=E_i,\ i\in S,\\Y&\text{otherwise}.\end{cases}
+\]
+Each rejection removes one item. The only strict contraction retaining
+the winner of a changed row is to $B_i$ itself, which chooses itself.
+Thus $\IRI$ holds. With all rows changed the crown has no private
+winner. But if any index is missing, a failing antichain would have
+to consist solely of changed rows. By~\eqref{inc}, for every row in
+that family its predecessor would have to be present too, forcing
+all indices. Hence every proper $S$ gives a rationalizable rule.
+Any sample missing one crown row agrees with such a repair everywhere
+it was observed, including on ordinary menus. This proves both claims.
+\end{proof}
+
+\section{An explicit long obstruction}
+\begin{theorem}\label{long}
+For $d\ge3$, put $k=\lfloor d/2\rfloor$ and
+$t=\lceil\log_2\binom d2\rceil$. Then
+\[
+ w(d+4t)\ \ge\ \binom dk .
+\]
+In particular $n-O(\log n)\le\log_2 w(n)\le n$.
+\end{theorem}
+\begin{proof}
+List all $k$-subsets of $[d]$ cyclically so consecutive sets differ
+by one exchange. To check existence, form the list $G(d,k)$ by
+concatenating $G(d-1,k)$ and the reverse of $G(d-1,k-1)$ with $d$
+adjoined to each entry of the second list. At weights zero and $d$
+use the unique entry. For $0<k<d$ the first and last sets are $[k]$
+and $[k-1]\cup\{d\}$, respectively. The join exchanges one element:
+the last $(k-1)$-set in dimension $d-1$ is contained in the last
+$k$-set there, also at the boundary weights. These facts follow
+together by induction.
+
+Label each cyclic edge $V,W$ by the $t$-bit code of its unordered
+exchanged pair $V\mathbin{\triangle}W$, using distinct codes for
+distinct pairs. The two incident labels at $V$ differ: toggling a
+given pair determines the neighbor. The difficulty is that $V\cup W$
+alone can contain many other listed sets. We add two registers that
+allow the endpoints to be recognized.
+
+Each register stores $t$ bits, each bit choosing exactly one of two
+fresh items. Thus the two registers use $4t$ new items and contribute
+$2t$ selected items. At base set $V$ with incoming label $a$ and
+outgoing label $b$, traverse
+\[
+ (V,a,a)\ \longrightarrow\ (V,b,a)\ \longrightarrow\ (V,b,b),
+\]
+flipping each differing bit once in the first register, then in the
+second. Include each intermediate state once. Next move to
+$(W,b,b)$ along the base edge. The resulting cyclic list consists of
+distinct $(k+2t)$-sets: within a block no bit is flipped twice, and
+different blocks have different base sets. Successive states exchange
+one item. Take them as the lower vertices, and take each consecutive
+union as the corresponding upper vertex.
+
+For a register step, the union forces the full base and every register
+bit except the changed bit. Only its endpoints fit. For a base step
+the union forces both registers to equal $b$. Whenever both registers
+agree in a block they encode an incident edge: during the first phase
+the second remains $a$, and during the second the first remains $b$.
+Any third $k$-subset of $V\cup W$ contains \emph{both} exchanged
+items, whereas an endpoint of an edge with that label must contain
+exactly one. This excludes all third states. The upper vertices are
+distinct since their pairs of contained states are distinct.
+We have proved~\eqref{inc} with at least $\binom dk$ lower vertices.
+
+Unused items preserve a crown. For large $n$ use
+$d=n-8\lceil\log_2 n\rceil$; then $d+4t\le n$ and
+$\binom dk\ge2^d/(d+1)$. The other bound counts all menus.
+\end{proof}
+
+\paragraph{A small example.}
+With three contracts $a,b,c$, choose $a$ alone from $ab$, $b$ alone
+from $bc$, $c$ alone from $ca$, and the whole menu otherwise.
+The three pair menus are a crown. There is no need to guess how the
+firm ranks triples: restoring any one pair to full choice breaks
+the pair cycle. In the long construction the two registers serve only
+to preserve this same single-row repair property when many more
+bundles must share the underlying contracts.
+
+\paragraph{Oracle implication.}
+A deterministic exact test with access to one menu response per
+query must read every crown row on the full bad rule: skipping even
+one makes its transcript identical on a good repair. For an algorithm
+with error at most $\epsilon<1/2$ on every input, couple the two
+runs using identical randomness. Their decisions can differ only if
+that row is read, an event of probability at least $1-2\epsilon$.
+Summing gives at least $(1-2\epsilon)c(n)$ expected queries on a
+largest-crown instance. This concerns exact classification with
+bounded error, not testing distance from rationality or running time
+in the length of an explicit table.
+
+\paragraph{Verification and limits.}
+The companion \texttt{Key.lean} (Lean and Mathlib 4.36.0) checks
+Theorem~\ref{main}, the permutation test, and the crown rule's
+feasibility, contraction, failure and repair under explicit incidence,
+cover and orbit hypotheses. The one-orbit refinement of minimality,
+the path-independence application, the cardinal reduction in Theorem~\ref{width}, the register construction,
+the asymptotics and the oracle argument are paper proofs.
+The direct rationalizer is set-valued in score, not a claim of real
+utility on arbitrary domains. Nothing here asserts market stability
+for nonsubstitutable choices.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{alva}
+S.~Alva. WARP and combinatorial choice.
+\emph{Journal of Economic Theory} 173 (2018), 320--333.
+doi:10.1016/j.jet.2017.11.007. Author version: samsonalva.com/WARP.pdf.
+\bibitem{yang}
+Y.-Y.~Yang. Rationalizable choice functions.
+\emph{Games and Economic Behavior} 123 (2020), 120--126.
+doi:10.1016/j.geb.2020.07.003.
+\bibitem{gks}
+Y.~A.~Gonczarowski, S.~D.~Kominers and R.~I.~Shorrer.
+To infinity and beyond: A general framework for scaling economic theories.
+\emph{Theoretical Economics} 20 (2025), 511--542. doi:10.3982/TE5878.
+See also arXiv:1906.10333, Section~3, Theorem~3.2.
+\end{thebibliography}
+\end{document}
